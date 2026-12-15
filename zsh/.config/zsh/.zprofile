@@ -38,11 +38,12 @@ fi
 
 # docker: env var used by some third-party tools such as ctop, dtop, etc.
 if command -v docker >/dev/null 2>&1; then
+    UID="$(id -u)"
     # default installation
     if [[ -S '/var/run/docker.sock' ]]; then
         export DOCKER_HOST="unix:///var/run/docker.sock"
     # rootless mode
-    elif [[ -S '/run/user/1000/docker.sock' ]]; then
-        export DOCKER_HOST="unix:///run/user/1000/docker.sock"
+    elif [[ -S "/run/user/$UID/docker.sock" ]]; then
+        export DOCKER_HOST="unix:///run/user/$UID/docker.sock"
     fi
 fi
