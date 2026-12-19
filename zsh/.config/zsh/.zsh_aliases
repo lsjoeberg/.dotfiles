@@ -41,7 +41,7 @@ if command -v terraform >/dev/null 2>&1; then
 fi
 
 # nvim
-if command -v nvim >/dev/null 2>&1; then
+if whence -p nvim >/dev/null; then
     alias v='nvim'
 fi
 

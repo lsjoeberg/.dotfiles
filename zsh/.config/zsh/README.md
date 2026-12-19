@@ -8,6 +8,8 @@
 └── .config/zsh/             # all zsh configuration (ZDOTDIR)
     ├── .zshrc               # main configuration
     ├── .zprofile            # login env vars
+    ├── .zsh_aliases         # aliases based on available tools
+    ├── .zsh_editor          # EDITOR and MANPAGER envlogin env vars
     ├── .zsh_plugins.txt     # antidote plugin list
     └── completions/         # custom completions
 ```
