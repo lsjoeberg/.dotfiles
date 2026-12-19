@@ -10,14 +10,6 @@ export LANG="en_GB.UTF-8"
 export LC_ALL="en_GB.UTF-8"
 export LC_CTYPE="en_GB.UTF-8"
 
-# fzf colors
-if command -v fzf >/dev/null 2>&1; then
-    export FZF_DEFAULT_OPTS='
-        --color fg:#D8DEE9,bg:#2E3440,hl:#A3BE8C,fg+:#D8DEE9,bg+:#434C5E,hl+:#A3BE8C
-        --color pointer:#BF616A,info:#4C566A,spinner:#4C566A,header:#4C566A,prompt:#81A1C1,marker:#EBCB8B
-    '
-fi
-
 # go
 if [ -d "/usr/local/go" ]; then
     export GOPATH="${HOME}/go"

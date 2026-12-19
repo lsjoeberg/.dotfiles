@@ -1,0 +1,12 @@
+# ----------------------------------------------------------------------------
+# .zsh_editor sets the EDITOR and MANPAGER variables depending on which
+# editors are available. Sourced by other config files.
+# ----------------------------------------------------------------------------
+if whence -p nvim >/dev/null; then
+    export EDITOR=nvim
+    export MANPAGER='nvim +Man!'
+elif whence -p vim >/dev/null; then
+    export EDITOR=vim
+else
+    export EDITOR=vi
+fi

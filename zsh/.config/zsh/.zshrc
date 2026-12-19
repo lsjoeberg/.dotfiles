@@ -6,6 +6,12 @@ setopt appendhistory
 
 ZCFG="${ZDOTDIR:-$HOME}"
 
+# Activate mise before checking for the editor, aliases, and shell integrations.
+if command -v mise >/dev/null 2>&1; then
+    eval "$(mise activate zsh)"
+fi
+source "$ZCFG/.zsh_editor"
+
 # -- SHELL: STARSHIP --
 if command -v starship >/dev/null 2>&1; then
     eval "$(starship init zsh)"
@@ -22,11 +28,20 @@ if [ -f "$ZCFG/.zsh_aliases" ]; then
     source "$ZCFG/.zsh_aliases"
 fi
 
+# -- FZF COLORS --
+if command -v fzf >/dev/null 2>&1; then
+    export FZF_DEFAULT_OPTS='
+        --color fg:#D8DEE9,bg:#2E3440,hl:#A3BE8C,fg+:#D8DEE9,bg+:#434C5E,hl+:#A3BE8C
+        --color pointer:#BF616A,info:#4C566A,spinner:#4C566A,header:#4C566A,prompt:#81A1C1,marker:#EBCB8B
+    '
+fi
+
 # -- KEY BINDINGS --
 
 # Since EDITOR is set to 'nvim', 'vim', or 'vi' in .zshenv, the shell will be
 # viins mode on startup, which doesn't provide a key-binding to the widget.
-bindkey -M viins '\e.' insert-last-word
+bindkey -v                              # select keymap viins
+bindkey -M viins '\e.' insert-last-word # modify keymap viins
 
 # -- SHELL HOOKS --
 
@@ -43,11 +58,6 @@ fi
 # init direnv
 if command -v direnv >/dev/null 2>&1; then
     eval "$(direnv hook zsh)"
-fi
-
-# mise
-if command -v mise >/dev/null 2>&1; then
-    eval "$(mise activate zsh)"
 fi
 
 # nordic dircolors
