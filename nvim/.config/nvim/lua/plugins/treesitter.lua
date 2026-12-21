@@ -34,6 +34,11 @@ return {
           return
         end
         vim.treesitter.start(args.buf, lang)
+        -- Use treesitter for indentexpr
+        -- Except for the following languages (breaks gw for markdown)
+        if vim.bo[args.buf].filetype == "markdown" then
+          return
+        end
         -- Experimental. Returns -1 when the language has no indent query.
         vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
       end,
