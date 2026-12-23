@@ -19,12 +19,16 @@ return {
     default_format_opts = {
       lsp_format = "fallback",
     },
+    -- Map filetypes to Conform formatter names; install the commands separately.
     formatters_by_ft = {
       lua = { "stylua" },
       rust = { "rustfmt" },
       go = { "gofumpt" },
       yaml = { "yamlfmt" },
       python = { "ruff_format", "ruff_organize_imports" },
+      sh = { "shfmt" },
+      bash = { "shfmt" },
+      zsh = { "shfmt" },
     },
     formatters = {
       stylua = {

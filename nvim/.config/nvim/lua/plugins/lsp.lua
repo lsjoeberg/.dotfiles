@@ -1,20 +1,15 @@
+-- Add nvim-lspconfig server IDs here; install their commands with mise.
 local servers = {
   "gopls",
   "lua_ls",
-  "basedpyright",
-  "bashls",
+  "shuck",
+  "ty",
   "zls",
-  "terraformls",
 }
 
 return {
   "neovim/nvim-lspconfig",
-  dependencies = {
-    { "mason-org/mason.nvim", opts = {} },
-    "mason-org/mason-lspconfig.nvim",
-    "WhoIsSethDaniel/mason-tool-installer.nvim",
-    "saghen/blink.cmp",
-  },
+  dependencies = { "saghen/blink.cmp" },
   config = function()
     local highlight_group = vim.api.nvim_create_augroup("lsp-highlight", { clear = true })
 
@@ -111,6 +106,7 @@ return {
       capabilities = require("blink.cmp").get_lsp_capabilities(),
     })
 
+    -- Go
     vim.lsp.config("gopls", {
       settings = {
         gopls = {
@@ -149,6 +145,7 @@ return {
       },
     })
 
+    -- Lua
     vim.lsp.config("lua_ls", {
       -- before_init mutates the settings table that didChangeConfiguration sends.
       -- on_init runs after that notification, so it would not reach the server.
@@ -183,20 +180,7 @@ return {
       },
     })
 
-    require("mason-tool-installer").setup({
-      ensure_installed = vim.list_extend(vim.deepcopy(servers), {
-        "stylua",
-        "gofumpt",
-        "yamlfmt",
-        "ruff",
-      }),
-    })
-
-    -- Explicit list so a Mason-installed jdtls or rust_analyzer is not enabled
-    -- beside nvim-java and rustaceanvim.
-    require("mason-lspconfig").setup({
-      ensure_installed = {},
-      automatic_enable = servers,
-    })
+    -- Enable the decalred nvim-lspconfig servers.
+    vim.lsp.enable(servers)
   end,
 }
